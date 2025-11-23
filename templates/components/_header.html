@@ -1,0 +1,31 @@
+{% load static main_tags %}
+
+{% get_pages_urls request as header_urls %}
+<!--
+query params - параметр в запросе
+-->
+<header class="header-area header-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav class="main-nav">
+                    <!-- ***** Logo Start ***** -->
+                    <a href="{% url 'home' %}" class="logo">
+                        <img src="{% static 'assets/images/logo.png' %}" alt="">
+                    </a>
+                    <!-- ***** Logo End ***** -->
+                    <!-- ***** Menu Start ***** -->
+                    <ul class="nav">
+                        {% for url_name, url_data in header_urls.items %}
+                        <li><a href="{{ url_data.0 }}" class="{% if url_data.1 %}active{% endif %}">{{ url_name|title }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    <a class='menu-trigger'>
+                        <span>Menu</span>
+                    </a>
+                    <!-- ***** Menu End ***** -->
+                </nav>
+            </div>
+        </div>
+    </div>
+  </header>

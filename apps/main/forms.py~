@@ -1,0 +1,29 @@
+from django import forms
+
+from .models import Reservation
+
+
+class ReservationForm(forms.ModelForm):
+    class Meta:
+        model = Reservation
+        fields = ['name', 'phone_number', 'number_of_guests', 'check_in', 'destination']
+        widgets = {
+            'username': forms.TextInput(attrs={
+                'class': 'Name',
+                'placeholder': 'Ex. John Smith'
+            }),
+            'phone_number': forms.TextInput(attrs={
+                'class': 'Number',
+                'placeholder': '+xxxx '
+            }),
+            'number_of_guests': forms.NumberInput(attrs={
+                'class': 'Number'
+            }),
+            'check_in': forms.DateField(attrs={
+                'class': 'Date',
+                'type': 'date'
+            }),
+            'destinations': forms.Select(attrs={
+                'class': 'form-select'
+            })
+        }

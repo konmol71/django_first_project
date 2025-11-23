@@ -1,0 +1,6 @@
+.env
+venv/
+.idea
+__pycache__/
+media/
+templatemo_580_woox_travel/

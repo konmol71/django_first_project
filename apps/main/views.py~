@@ -1,0 +1,60 @@
+from django.shortcuts import render
+from django.http import HttpResponse
+from .models import (Slider, Direction, Destination, DirectionCity, DirectionTour, DestinationTour)
+from django.core.paginator import Paginator
+
+# Model.objects.all() - получает все записи с базы
+
+
+def show_home_page(request):
+    sliders = Slider.objects.all()  # select * from main_slider;
+    directions = Direction.objects.all()
+
+    paginator = Paginator(directions, 2)
+    page = request.GET.get('page')
+    directions = paginator.get_page(page)  # получаем объекты указанной страницы
+
+    context = {
+        'sliders': sliders,
+        'directions': directions
+    }
+    return render(request, 'main/index.html', context)
+
+
+def show_about_page(request, direction_id):
+    direction = Direction.objects.get(id=direction_id)
+
+    direction_cities = DirectionCity.objects.filter(direction=direction)
+    direction_tours = DirectionTour.objects.filter(direction=direction)
+
+    context = {
+        'direction': direction,
+        'direction_cities': direction_cities,
+        'direction_tours': direction_tours
+    }
+
+    return render(request, 'main/about.html', context)
+
+
+def show_deals_page(request):
+    country = request.GET.get('Location')
+
+    destinations = Destination.objects.all()
+    if country is None:
+        destination_tours = DestinationTour.objects.all()
+    else:
+        destination_tours = DestinationTour.objects.filter(destination__slug=country)
+
+    paginator = Paginator(destination_tours, 2)
+    page = request.GET.get('page')
+    destinations_tours = paginator.get_page(page)
+
+    context = {
+        'destinations': destinations,
+        'destination_tours': destination_tours
+    }
+    return render(request, 'main/deals.html', context)
+
+
+def show_reservation_page(request):
+    return render(request, 'main/reservations.html')
